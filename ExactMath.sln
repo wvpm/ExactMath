@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.6.33829.357
+# Visual Studio Version 18
+VisualStudioVersion = 18.6.11822.322 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ExactMath.ConsoleApp", "ExactMath.ConsoleApp\ExactMath.ConsoleApp.csproj", "{CEE53F8B-B002-43E1-82D6-DE41F291C9F7}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ExactMath", "ExactMath\ExactMath.csproj", "{BBDEC6A0-3946-4705-8505-29F977A0E83A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExactMath.Test", "ExactMath.Test\ExactMath.Test.csproj", "{AC8374D2-0DB9-4096-A599-0095CE31FC30}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{BBDEC6A0-3946-4705-8505-29F977A0E83A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BBDEC6A0-3946-4705-8505-29F977A0E83A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BBDEC6A0-3946-4705-8505-29F977A0E83A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AC8374D2-0DB9-4096-A599-0095CE31FC30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AC8374D2-0DB9-4096-A599-0095CE31FC30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AC8374D2-0DB9-4096-A599-0095CE31FC30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AC8374D2-0DB9-4096-A599-0095CE31FC30}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
