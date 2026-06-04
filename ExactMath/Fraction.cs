@@ -82,6 +82,8 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction> {
 	public static bool operator ==(Fraction a, Fraction b) => a.Numerator == b.Numerator && a.Denominator == b.Denominator;
 	public static bool operator !=(Fraction a, Fraction b) => !(a == b);
 
+	public Fraction Mediant(Fraction other) => new(Numerator + other.Numerator, Denominator + other.Denominator);
+
 	public bool TryCastInteger([NotNullWhen(true)] out Integer? integer) {
 		integer = Denominator == Integer.One ? Numerator : null;
 		return integer.HasValue;
