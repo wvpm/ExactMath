@@ -37,8 +37,10 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction> {
 	}
 
 	public bool IsZero { get => Numerator.IsZero; }
-	public Integer GetSign { get => Numerator.GetSign * Denominator.GetSign; }
-	public bool IsNegative { get => GetSign.IsNegative; }
+	public Integer Sign { get => Numerator.Sign; }
+	public bool IsNegative { get => Numerator.IsNegative; }
+
+	public Fraction Invert() => new(Denominator, Numerator, false);
 
 	public Fraction RaiseTo(Integer exponent) {
 		if (exponent.IsZero) {
@@ -72,12 +74,12 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction> {
 	public static Fraction operator *(Fraction a, Fraction b) => new(a.Numerator * b.Numerator, a.Denominator * b.Denominator);
 	public static Fraction operator /(Integer numerator, Fraction denominator) => new(numerator * denominator.Denominator, denominator.Numerator);
 	public static Fraction operator /(Fraction numerator, Integer denominator) => new(numerator.Numerator, numerator.Denominator * denominator);
-	public static Fraction operator /(Fraction numerator, Fraction denominator) => numerator * new Fraction(denominator.Denominator, denominator.Numerator, false);
+	public static Fraction operator /(Fraction numerator, Fraction denominator) => numerator * denominator.Invert();
 	public static bool operator >(Fraction a, Fraction b) => a.CompareTo(b) > 0;
 	public static bool operator >=(Fraction a, Fraction b) => a.CompareTo(b) >= 0;
 	public static bool operator <(Fraction a, Fraction b) => a.CompareTo(b) < 0;
 	public static bool operator <=(Fraction a, Fraction b) => a.CompareTo(b) <= 0;
-	public static bool operator ==(Fraction a, Fraction b) => a.CompareTo(b) == 0;
+	public static bool operator ==(Fraction a, Fraction b) => a.Numerator == b.Numerator && a.Denominator == b.Denominator;
 	public static bool operator !=(Fraction a, Fraction b) => !(a == b);
 
 	public bool TryCastInteger([NotNullWhen(true)] out Integer? integer) {
@@ -89,7 +91,7 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction> {
 
 	public static implicit operator Fraction(decimal value) {
 		long denominator = (long)Math.Pow(10D, value.Scale);
-		long numerator = (long)(value * denominator);
+		long numerator = checked((long)(value * denominator));
 		return new(new(numerator), new(denominator));
 	}
 
@@ -102,6 +104,7 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction> {
 
 	public override string ToString() => TryCastInteger(out Integer? integer) ? integer.Value.ToString() : Numerator.ToString() + '/' + Denominator.ToString();
 	public Integer Truncate() => Numerator.Value / Denominator.Value;
+	public Integer RoundAwayFromZero() => Truncate() + Sign * (Numerator.Value % Denominator.Value == 0 ? 0 : 1);
 	/// <summary>
 	/// Approximation
 	/// </summary>
@@ -133,6 +136,13 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction> {
 		doubleValue = quotient + numerator / denominator;
 		return true;
 	}
+	public static explicit operator double(Fraction fraction) {
+		return fraction.TryCastDouble(out double? d) ? d.Value : double.NaN;
+	}
+	public static explicit operator float(Fraction fraction) {
+		return fraction.TryCastDouble(out double? d) ? (float)d.Value : float.NaN;
+	}
+
 	public Integer DivideRemainder(out Fraction remainder) {
 		if (Denominator == Integer.One) {
 			remainder = Zero;
@@ -151,7 +161,11 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction> {
 		}
 
 		Integer modulo = Numerator % Denominator;
-		remainder = modulo / Denominator;
+		remainder = new(modulo, Denominator);
 		return Truncate();
 	}
+
+	public static Fraction Max(Fraction lhs, Fraction rhs) => rhs > lhs ? rhs : lhs;
+
+	public static Fraction Min(Fraction lhs, Fraction rhs) => rhs > lhs ? lhs : rhs;
 }

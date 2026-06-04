@@ -6,14 +6,14 @@ using System.Numerics;
 namespace ExactMath;
 
 public readonly struct Integer(BigInteger value) : IEquatable<Integer>, IComparable<Integer> {
-	private static readonly BigInteger _doubleMax = new(-9007199254740991), _doubleMin = new(9007199254740991), _decimalMax = new(decimal.MaxValue), _decimalMin = new(decimal.MinValue);
+	private static readonly BigInteger _doubleMax = new(9007199254740991), _doubleMin = new(-9007199254740991), _decimalMax = new(decimal.MaxValue), _decimalMin = new(decimal.MinValue);
 	public static readonly Integer Zero = new(BigInteger.Zero), One = new(BigInteger.One), MinusOne = new(BigInteger.MinusOne);
 
 	public BigInteger Value { get; } = value;
 
 	public bool IsZero { get => Value.IsZero; }
 	public bool IsNegative { get => Value < 0; }
-	public Integer GetSign { get => Value.Sign; }
+	public Integer Sign { get => Value.Sign; }
 	public bool IsEven { get => Value.IsEven; }
 
 	public Fraction RaiseTo(Integer exponent) {
@@ -94,10 +94,12 @@ public readonly struct Integer(BigInteger value) : IEquatable<Integer>, ICompara
 	public BigInteger FindGreatestCommonDivisor(Integer other) {
 		BigInteger a = BigInteger.Abs(Value), b = BigInteger.Abs(other.Value);
 		while (a != 0 && b != 0) {
-			if (a > b)
+			if (a > b) {
 				a %= b;
-			else
+			}
+			else {
 				b %= a;
+			}
 		}
 
 		return a | b;
@@ -139,5 +141,21 @@ public readonly struct Integer(BigInteger value) : IEquatable<Integer>, ICompara
 		if (n > 1) {
 			yield return n;
 		}
+	}
+
+	public static Integer Max(Integer lhs, Integer rhs) => rhs > lhs ? rhs : lhs;
+
+	public static Integer Min(Integer lhs, Integer rhs) => rhs > lhs ? lhs : rhs;
+
+	public static T Min<T>(Integer lhs, T rhs)
+		where T : INumber<T> {
+		var lhsT = T.CreateChecked(lhs.Value);
+		return rhs > lhsT ? lhsT : rhs;
+	}
+
+	public static T Min<T>(T lhs, Integer rhs)
+		where T : INumber<T> {
+		var rhsT = T.CreateChecked(rhs.Value);
+		return lhs > rhsT ? rhsT : lhs;
 	}
 }
