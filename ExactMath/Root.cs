@@ -98,7 +98,7 @@ public readonly struct Root {
 
 	public int CompareTo(Root other) => Radicand.RaiseTo(other.Degree).CompareTo(other.Radicand.RaiseTo(Degree));
 
-	public override bool Equals([NotNullWhen(true)] object? obj) => obj is Root root && Equals(root);
+	public override bool Equals(object? obj) => obj is Root root && Equals(root);
 	public bool Equals(Root other) => other == this;
 
 	public override int GetHashCode() => HashCode.Combine(Degree, Radicand);

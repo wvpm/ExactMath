@@ -99,7 +99,7 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction> {
 
 	public int CompareTo(Fraction other) => (Numerator * other.Denominator).CompareTo(other.Numerator * Denominator);
 
-	public override bool Equals([NotNullWhen(true)] object? obj) => obj is Fraction fraction && Equals(fraction);
+	public override bool Equals(object? obj) => obj is Fraction fraction && Equals(fraction);
 	public bool Equals(Fraction other) => other == this;
 
 	public override int GetHashCode() => HashCode.Combine(Numerator, Denominator);

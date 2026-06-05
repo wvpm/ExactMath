@@ -114,7 +114,7 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 
 	public int CompareTo(FastFraction other) => (Numerator * other.Denominator).CompareTo(other.Numerator * Denominator);
 
-	public override bool Equals([NotNullWhen(true)] object? obj) => obj is FastFraction fraction && Equals(fraction);
+	public override bool Equals(object? obj) => obj is FastFraction fraction && Equals(fraction);
 	public bool Equals(FastFraction other) => other == this;
 
 	public override int GetHashCode() => HashCode.Combine(Numerator, Denominator);
@@ -125,6 +125,10 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 	public long RoundAwayFromZero() => Truncate() + Sign * (Numerator % Denominator == 0 ? 0 : 1);
 	public long TruncateToNearestMultiple(long value) {
 		return (value / Numerator) * Numerator;
+	}
+
+	public static explicit operator Fraction(FastFraction fraction) {
+		return new(fraction.Numerator, fraction.Denominator);
 	}
 
 	/// <summary>

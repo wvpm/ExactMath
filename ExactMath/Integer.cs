@@ -84,7 +84,7 @@ public readonly struct Integer(BigInteger value) : IEquatable<Integer>, ICompara
 	public static implicit operator Integer(long value) => new(value);
 
 	public int CompareTo(Integer other) => Value.CompareTo(other.Value);
-	public override bool Equals([NotNullWhen(true)] object? obj) => obj is Integer integer && Equals(integer);
+	public override bool Equals(object? obj) => obj is Integer integer && Equals(integer);
 	public bool Equals(Integer other) => other == this;
 
 	public override int GetHashCode() => Value.GetHashCode();
