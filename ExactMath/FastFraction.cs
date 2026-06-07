@@ -127,7 +127,7 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 		return (value / Numerator) * Numerator;
 	}
 
-	public static explicit operator Fraction(FastFraction fraction) {
+	public static implicit operator Fraction(FastFraction fraction) {
 		return new(fraction.Numerator, fraction.Denominator);
 	}
 
