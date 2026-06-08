@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
 
 namespace ExactMath;
 
-public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<FastFraction> {
+public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<FastFraction>, IComparisonOperators<FastFraction, FastFraction, bool> {
 	public static readonly FastFraction Zero = new(0L, 1L), One = new(1L, 1L), MinusOne = new(-1L, 1L);
 	public long Numerator { get; }
 	/// <summary>

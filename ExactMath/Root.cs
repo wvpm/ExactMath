@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
 
 namespace ExactMath;
 
-public readonly struct Root {
+public readonly struct Root : IEquatable<Root>, IComparable<Root>, IComparisonOperators<Root, Root, bool> {
 	public static readonly Root Zero = new(Integer.One, Fraction.Zero), One = new(Integer.One, Fraction.One);
 
 	/// <summary>

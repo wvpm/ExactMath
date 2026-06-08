@@ -5,7 +5,7 @@ using System.Numerics;
 
 namespace ExactMath;
 
-public readonly struct Integer(BigInteger value) : IEquatable<Integer>, IComparable<Integer> {
+public readonly struct Integer(BigInteger value) : IEquatable<Integer>, IComparable<Integer>, IComparisonOperators<Integer, Integer, bool> {
 	private static readonly BigInteger _doubleMax = new(9007199254740991), _doubleMin = new(-9007199254740991), _decimalMax = new(decimal.MaxValue), _decimalMin = new(decimal.MinValue);
 	public static readonly Integer Zero = new(BigInteger.Zero), One = new(BigInteger.One), MinusOne = new(BigInteger.MinusOne);
 

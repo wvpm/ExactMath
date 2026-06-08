@@ -4,7 +4,7 @@ using System.Numerics;
 
 namespace ExactMath;
 
-public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction> {
+public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction>, IComparisonOperators<Fraction, Fraction, bool> {
 	public static readonly Fraction Zero = new(Integer.Zero, Integer.One), One = new(Integer.One, Integer.One), MinusOne = new(Integer.MinusOne, Integer.One);
 	public Integer Numerator { get; }
 	/// <summary>
