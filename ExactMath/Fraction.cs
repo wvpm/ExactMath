@@ -82,14 +82,22 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction> {
 	public static bool operator ==(Fraction a, Fraction b) => a.Numerator == b.Numerator && a.Denominator == b.Denominator;
 	public static bool operator !=(Fraction a, Fraction b) => !(a == b);
 
-	public Fraction Mediant(Fraction other) => new(Numerator + other.Numerator, Denominator + other.Denominator);
-
 	public bool TryCastInteger([NotNullWhen(true)] out Integer? integer) {
 		integer = Denominator == Integer.One ? Numerator : null;
 		return integer.HasValue;
 	}
 	public static explicit operator Integer(Fraction value) => value.TryCastInteger(out Integer? integer) ? integer.Value : throw new InvalidCastException("Cannot cast " + nameof(Fraction) + " to " + nameof(Integer) + " as the " + nameof(Denominator) + " is not 1.");
 	public static implicit operator Root(Fraction value) => new(Integer.One, value);
+
+	public bool TryCastFastFraction([NotNullWhen(true)] out FastFraction? fastFraction) {
+		if (Denominator.TryCastLong(out long? denominator) && Numerator.TryCastLong(out long? numerator)) {
+			fastFraction = new(numerator.Value, denominator.Value);
+		}
+		else {
+			fastFraction = null;
+		}
+		return fastFraction.HasValue;
+	}
 
 	public static implicit operator Fraction(decimal value) {
 		long denominator = (long)Math.Pow(10D, value.Scale);

@@ -98,8 +98,6 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 	public static bool operator ==(FastFraction a, FastFraction b) => a.Numerator == b.Numerator && a.Denominator == b.Denominator;
 	public static bool operator !=(FastFraction a, FastFraction b) => !(a == b);
 
-	public FastFraction Mediant(FastFraction other) => new(Numerator + other.Numerator, Denominator + other.Denominator);
-
 	public bool TryCastInteger([NotNullWhen(true)] out long? integer) {
 		integer = Denominator == 1L ? Numerator : null;
 		return integer.HasValue;
