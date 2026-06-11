@@ -144,14 +144,14 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 		return (float)fraction.Numerator / fraction.Denominator;
 	}
 
-	public long DivideRemainder(out FastFraction remainder) {
+	public long DivideRemainder(out long remainder) {
 		if (Denominator == 1L) {
-			remainder = Zero;
+			remainder = 0L;
 			return Numerator;
 		}
 
 		if (Numerator == 0L) {
-			remainder = Zero;
+			remainder = 0L;
 			return 0L;
 		}
 
@@ -161,9 +161,14 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 			return -whole;
 		}
 
-		long modulo = Numerator % Denominator;
-		remainder = new(modulo, Denominator);
+		remainder = Numerator % Denominator;
 		return Truncate();
+	}
+
+	public long DivideRemainder(out FastFraction remainder) {
+		long whole = DivideRemainder(out long modulo);
+		remainder = new(modulo, Denominator);
+		return whole;
 	}
 
 	public static FastFraction Max(FastFraction lhs, FastFraction rhs) => rhs > lhs ? rhs : lhs;

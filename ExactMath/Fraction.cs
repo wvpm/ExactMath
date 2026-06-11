@@ -153,14 +153,14 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction>, I
 		return fraction.TryCastDouble(out double? d) ? (float)d.Value : float.NaN;
 	}
 
-	public Integer DivideRemainder(out Fraction remainder) {
+	public Integer DivideRemainder(out Integer remainder) {
 		if (Denominator == Integer.One) {
-			remainder = Zero;
+			remainder = Integer.Zero;
 			return Numerator;
 		}
 
 		if (Numerator.IsZero) {
-			remainder = Zero;
+			remainder = Integer.Zero;
 			return Integer.Zero;
 		}
 
@@ -170,9 +170,14 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction>, I
 			return -whole;
 		}
 
-		Integer modulo = Numerator % Denominator;
-		remainder = new(modulo, Denominator);
+		remainder = Numerator % Denominator;
 		return Truncate();
+	}
+
+	public Integer DivideRemainder(out Fraction remainder) {
+		Integer whole = DivideRemainder(out Integer modulo);
+		remainder = new(modulo, Denominator);
+		return whole;
 	}
 
 	public static Fraction Max(Fraction lhs, Fraction rhs) => rhs > lhs ? rhs : lhs;
