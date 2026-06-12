@@ -149,13 +149,13 @@ public readonly struct Integer(BigInteger value) : IEquatable<Integer>, ICompara
 
 	public static T Min<T>(Integer lhs, T rhs)
 		where T : INumber<T> {
-		var lhsT = T.CreateChecked(lhs.Value);
+		T lhsT = T.CreateChecked(lhs.Value);
 		return rhs > lhsT ? lhsT : rhs;
 	}
 
 	public static T Min<T>(T lhs, Integer rhs)
 		where T : INumber<T> {
-		var rhsT = T.CreateChecked(rhs.Value);
+		T rhsT = T.CreateChecked(rhs.Value);
 		return lhs > rhsT ? rhsT : lhs;
 	}
 }
