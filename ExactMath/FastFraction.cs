@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using System.Text.Json.Serialization;
 
 namespace ExactMath;
 
@@ -51,8 +52,11 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 		return a | b;
 	}
 
+	[JsonIgnore]
 	public bool IsZero { get => Numerator == 0; }
+	[JsonIgnore]
 	public int Sign { get => long.Sign(Numerator); }
+	[JsonIgnore]
 	public bool IsNegative { get => long.IsNegative(Numerator); }
 
 	public FastFraction Invert() => new(Denominator, Numerator, false);

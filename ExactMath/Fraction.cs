@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using System.Text.Json.Serialization;
 
 namespace ExactMath;
 
@@ -36,8 +37,11 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction>, I
 		Denominator = denominator;
 	}
 
+	[JsonIgnore]
 	public bool IsZero { get => Numerator.IsZero; }
+	[JsonIgnore]
 	public Integer Sign { get => Numerator.Sign; }
+	[JsonIgnore]
 	public bool IsNegative { get => Numerator.IsNegative; }
 
 	public Fraction Invert() => new(Denominator, Numerator, false);

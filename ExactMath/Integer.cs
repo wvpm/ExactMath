@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using System.Text.Json.Serialization;
 
 namespace ExactMath;
 
@@ -11,9 +12,13 @@ public readonly struct Integer(BigInteger value) : IEquatable<Integer>, ICompara
 
 	public BigInteger Value { get; } = value;
 
+	[JsonIgnore]
 	public bool IsZero { get => Value.IsZero; }
+	[JsonIgnore]
 	public bool IsNegative { get => Value < 0; }
+	[JsonIgnore]
 	public Integer Sign { get => Value.Sign; }
+	[JsonIgnore]
 	public bool IsEven { get => Value.IsEven; }
 
 	public Fraction RaiseTo(Integer exponent) {
