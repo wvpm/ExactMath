@@ -13,6 +13,7 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction>, I
 	/// </summary>
 	public Integer Denominator { get; }
 
+	[JsonConstructor]
 	public Fraction(Integer numerator, Integer denominator) : this(numerator, denominator, true) { }
 
 	private Fraction(Integer numerator, Integer denominator, bool shouldSimplify) {

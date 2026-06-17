@@ -13,6 +13,7 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 	/// </summary>
 	public long Denominator { get; }
 
+	[JsonConstructor]
 	public FastFraction(long numerator, long denominator) : this(numerator, denominator, true) { }
 
 	private FastFraction(long numerator, long denominator, bool shouldSimplify) {
