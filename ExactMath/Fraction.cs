@@ -44,6 +44,8 @@ public readonly struct Fraction : IEquatable<Fraction>, IComparable<Fraction>, I
 	public Integer Sign { get => Numerator.Sign; }
 	[JsonIgnore]
 	public bool IsNegative { get => Numerator.IsNegative; }
+	[JsonIgnore]
+	public bool IsNull { get => Denominator == 0; }
 
 	public Fraction Invert() => new(Denominator, Numerator, false);
 

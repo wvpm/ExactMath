@@ -59,6 +59,8 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 	public int Sign { get => long.Sign(Numerator); }
 	[JsonIgnore]
 	public bool IsNegative { get => long.IsNegative(Numerator); }
+	[JsonIgnore]
+	public bool IsNull { get => Denominator == 0; }
 
 	public FastFraction Invert() => new(Denominator, Numerator, false);
 
