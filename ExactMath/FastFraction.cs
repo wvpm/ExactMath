@@ -110,15 +110,16 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 		integer = Denominator == 1L ? Numerator : null;
 		return integer.HasValue;
 	}
-	public static explicit operator long(FastFraction value) => value.TryCastInteger(out long? integer) ? integer.Value : throw new InvalidCastException("Cannot cast " + nameof(Fraction) + " to " + nameof(Int64) + " as the " + nameof(Denominator) + " is not 1.");
+	public static explicit operator long(FastFraction value) => value.TryCastInteger(out long? integer) ? integer.Value : throw new InvalidCastException("Cannot cast " + nameof(FastFraction) + " to " + nameof(Int64) + " as the " + nameof(Denominator) + " is not 1.");
 
-	public static implicit operator FastFraction(decimal value) {
+	public static implicit operator FastFraction(long numerator) => new(numerator, 1);
+	public static explicit operator FastFraction(decimal value) {
 		long denominator = (long)Math.Pow(10D, value.Scale);
 		long numerator = checked((long)(value * denominator));
 		return new(numerator, denominator);
 	}
 
-	public int CompareTo(FastFraction other) => (Numerator * other.Denominator).CompareTo(other.Numerator * Denominator);
+	public int CompareTo(FastFraction other) => ((Int128)Numerator * other.Denominator).CompareTo((Int128)other.Numerator * Denominator);
 
 	public override bool Equals(object? obj) => obj is FastFraction fraction && Equals(fraction);
 	public bool Equals(FastFraction other) => other == this;
@@ -126,7 +127,7 @@ public readonly struct FastFraction : IEquatable<FastFraction>, IComparable<Fast
 	public override int GetHashCode() => HashCode.Combine(Numerator, Denominator);
 
 	public override string ToString() => TryCastInteger(out long? integer) ? integer.Value.ToString() : Numerator.ToString() + '/' + Denominator.ToString();
-	public long MutliplyTruncate(long value) => value * Numerator / Denominator;
+	public long MultiplyTruncate(long value) => (long)((Int128)value * Numerator / Denominator);
 	public long Truncate() => Numerator / Denominator;
 	public long RoundAwayFromZero() => Truncate() + Sign * (Numerator % Denominator == 0 ? 0 : 1);
 	public long TruncateToNearestMultiple(long value) {
